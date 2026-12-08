@@ -140,7 +140,7 @@ h1{font-size:34px}
 <h1>جرد مواد الدعاية<span>شركة MD Oil</span></h1>
 <p class="lead">عدّل حالة كل عنصر والكمية مباشرة من البطاقات أدناه. كل تعديل يُحفظ تلقائياً ويصل لفريق أثر خلال ثوانٍ.</p>
 <div class="kpis">
-<div class="kpi"><b id="kT">21</b><span>إجمالي العناصر</span></div>
+<div class="kpi"><b id="kT">22</b><span>إجمالي العناصر</span></div>
 <div class="kpi ok"><b id="kA">0</b><span>متوفر</span></div>
 <div class="kpi no"><b id="kN">0</b><span>غير متوفر</span></div>
 <div class="kpi low"><b id="kR">0</b><span>يحتاج طلب</span></div>
@@ -175,7 +175,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwTRH62eFpRSWgf7AqTTy7a
 </script>
 <script>
 {
-const ITEMS=[["letterhead","ورق رسمي"],["envelope","أظرف مراسلات"],["folder","فولدرات"],["brochure","مطوية تعريف بالشركة"],["cards","كروت ورقية"],["rollup","رول أب"],["flags","أعلام شراعية"],["cap","قبعات"],["tshirt","تيشيرتات"],["vest","سديري"],["pens","أقلام"],["notebook","مذكرات حلزونية"],["keychain","ميدالية مفاتيح"],["notebox","ورّاقة"],["calendar","تقويم سنوي"],["mousepad","ماوس باد"],["giftbox","هدايا دعائية للمعارض"],["freshener","معطر سيارة"],["towel","فوطة سيارة"],["mug","كوب قهوة"],["sunshade","مظلة سيارة"]];
+const ITEMS=[["letterhead","ورق رسمي"],["envelope","أظرف مراسلات"],["folder","فولدرات"],["brochure","مطوية تعريف بالشركة"],["cards","كروت ورقية"],["rollup","رول أب"],["flags","أعلام شراعية"],["cap","قبعات"],["tshirt","تيشيرتات"],["vest","سديري"],["pens","أقلام"],["notebook","مذكرات حلزونية"],["keychain","ميدالية مفاتيح"],["notebox","ورّاقة"],["calendar","تقويم سنوي"],["mousepad","ماوس باد"],["giftbox","هدايا دعائية للمعارض"],["freshener","معطر سيارة"],["towel","فوطة سيارة"],["mug","كوب قهوة"],["sunshade","مظلة سيارة"],["tissue","علبة مناديل"]];
 const $=s=>document.querySelector(s);
 const state={};ITEMS.forEach(([k])=>state[k]={avail:"",qty:null,min:null,note:"",by:"",at:0});
 let filter="all",query="",loaded=false;
@@ -206,7 +206,7 @@ c.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",Strin
 for(const f of["qty","min","note"]){const el=c.querySelector(`[data-f=${f}]`);if(document.activeElement!==el)el.value=d[f]??""}
 c.querySelector(".whol").textContent=d.at?`آخر تعديل: ${d.by||"بدون اسم"} · ${new Date(d.at).toLocaleString("ar-LY",{dateStyle:"medium",timeStyle:"short"})}`:""}
 function totals(){let a=0,n=0,r=0,ok=0,b=0,low=0;ITEMS.forEach(([k])=>{const d=state[k],[s]=statusOf(d);if(d.avail==="متوفر")a++;if(d.avail==="غير متوفر")n++;if(s==="no"||s==="low")r++;if(s==="low")low++;if(s==="ok")ok++;if(!s)b++});
-$("#kA").textContent=a;$("#kN").textContent=n;$("#kR").textContent=r;const T=ITEMS.length;
+$("#kT").textContent=ITEMS.length;$("#kA").textContent=a;$("#kN").textContent=n;$("#kR").textContent=r;const T=ITEMS.length;
 $("#mA").style.width=ok/T*100+"%";$("#mL").style.width=low/T*100+"%";$("#mN").style.width=(r-low)/T*100+"%";
 $("#cAll").textContent=T;$("#cOk").textContent=ok;$("#cReq").textContent=r;$("#cBlank").textContent=b}
 function applyFilter(){let v=0;ITEMS.forEach(([k,t])=>{const s=statusOf(state[k])[0];const m=(filter==="all"||(filter==="ok"&&s==="ok")||(filter==="req"&&(s==="no"||s==="low"))||(filter==="blank"&&!s))&&(!query||t.includes(query));document.getElementById("c-"+k).hidden=!m;if(m)v++});$("#empty").hidden=v>0}
